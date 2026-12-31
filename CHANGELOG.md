@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0b2
+
+Restart Home Assistant after updating. If you still see the old logo, reload the browser once without its cache.
+
+### Changed
+
+- **A new logo.** Two light bulbs share one gradient from blue to yellow: several lights, one sequence, in color.
+
 ## 0.3.0b1
 
 Restart Home Assistant after updating, then reload the browser or app once so the card and the page load anew.
