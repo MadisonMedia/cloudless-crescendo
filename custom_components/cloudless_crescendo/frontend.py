@@ -19,6 +19,7 @@ _LOGGER = logging.getLogger(__name__)
 FILES = Path(__file__).parent / "frontend"
 CARD_FILE = "crescendo-card.js"
 PANEL_FILE = "crescendo-panel.js"
+ICON_FILE = "logo-icon.js"
 SETTINGS_KEY = f"{DOMAIN}.settings"
 DATA_PANEL_URL = f"{DOMAIN}_panel_url"
 
@@ -26,7 +27,7 @@ DATA_PANEL_URL = f"{DOMAIN}_panel_url"
 def _versions() -> dict[str, str]:
     """Return a short hash per file, so browsers pick up a new version at once."""
     result = {}
-    for path in sorted(FILES.glob("*.js")):
+    for path in sorted((*FILES.glob("*.js"), *FILES.glob("*.svg"))):
         result[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
     return result
 
@@ -38,11 +39,14 @@ async def async_register_frontend(hass: HomeAssistant) -> None:
     # The card and the page load these two with their own address, so a change there has to change it too.
     shared = versions.get("crescendo-shared.js", "0") + versions.get("crescendo-setup.js", "0")
     card_url = f"{URL_STATIC}/{CARD_FILE}?v={versions.get(CARD_FILE, '0')}{shared}"
-    panel_url = f"{URL_STATIC}/{PANEL_FILE}?v={versions.get(PANEL_FILE, '0')}{shared}"
+    logo = versions.get("logo.svg", "0")
+    panel_url = f"{URL_STATIC}/{PANEL_FILE}?v={versions.get(PANEL_FILE, '0')}{shared}{logo}"
 
     # The extra module makes the card available everywhere. The dashboard resource makes
     # sure it is ready before a dashboard renders, also in companion apps.
     frontend.add_extra_js_url(hass, card_url)
+    # The logo as an icon for the sidebar, "cloudless:crescendo".
+    frontend.add_extra_js_url(hass, f"{URL_STATIC}/{ICON_FILE}?v={versions.get(ICON_FILE, '0')}{logo}")
 
     @callback
     def _register_resource(_hass: HomeAssistant) -> None:
@@ -88,7 +92,7 @@ async def _async_register_panel(hass: HomeAssistant, panel_url: str, sidebar: bo
         frontend_url_path=PANEL_URL,
         webcomponent_name="crescendo-panel",
         sidebar_title="Crescendo" if sidebar else None,
-        sidebar_icon="mdi:tune-vertical-variant" if sidebar else None,
+        sidebar_icon="cloudless:crescendo" if sidebar else None,
         module_url=panel_url,
         require_admin=True,
     )

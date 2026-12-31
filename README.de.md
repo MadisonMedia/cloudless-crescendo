@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/MadisonMedia/cloudless-crescendo/main/custom_components/cloudless_crescendo/brand/icon@2x.png" alt="Crescendo-Logo: zwei Glühbirnen mit einem Farbverlauf" width="120">
+
 # Cloudless Crescendo
 
 Eine Home-Assistant-Integration, die mehrere Leuchten als ein Objekt dimmt, entlang einer Abfolge, die du selbst festlegst. In jeder Stufe auf einer Skala von 0 bis 100 hat jede Leuchte ihre eigene Helligkeit und Farbe. Dazwischen wird fließend überblendet. Beim Runterdimmen läuft dieselbe Abfolge rückwärts.
