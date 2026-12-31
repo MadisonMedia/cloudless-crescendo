@@ -1,2 +1,5 @@
 pytest-homeassistant-custom-component
 ruff
+# The test package replaces a function that newer versions no longer have.
+# Remove this line once the test package supports habluetooth 8.
+habluetooth<8
