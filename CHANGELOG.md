@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0b3
+
+Restart Home Assistant after updating, then reload the browser or app once.
+
+### Changed
+
+- **The logo in the sidebar of Home Assistant,** in color. Home Assistant itself only draws icons in one color, so after an update of Home Assistant it may show in shades of gray.
+- **The logo in the header of the setup page,** next to the name.
+
 ## 0.3.0b2
 
 Restart Home Assistant after updating. If you still see the old logo, reload the browser once without its cache.

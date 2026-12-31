@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/MadisonMedia/cloudless-crescendo/main/custom_components/cloudless_crescendo/brand/icon@2x.png" alt="Crescendo logo: two light bulbs with one gradient" width="120">
+
 # Cloudless Crescendo
 
 A Home Assistant integration that dims several lights as one object, along a sequence you design. At every stop on a scale from 0 to 100, each light has its own brightness and color. In between, the lights blend smoothly. Dimming down runs the same sequence in reverse.
